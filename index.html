@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Monthiversary Zahra! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Background Animated Gradient yang lebih dreamy */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fdbcf6, #ffb199);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            background-color: #ffe1ea;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- DEKORASI BACKGROUND BARU --- */
+        .bg-decor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Magical Glowing Orbs (Efek Bokeh) */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.6;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: -10%; left: -10%; width: 300px; height: 300px; background: rgba(255, 105, 135, 0.5); animation-delay: 0s; }
+        .orb-2 { top: 40%; right: -15%; width: 400px; height: 400px; background: rgba(254, 207, 239, 0.6); animation-delay: -3s; }
+        .orb-3 { bottom: -20%; left: 20%; width: 350px; height: 350px; background: rgba(255, 177, 153, 0.5); animation-delay: -6s; }
+        .orb-4 { top: 20%; left: 40%; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.8); animation-delay: -9s; filter: blur(30px); }
+
+        @keyframes floatOrb {
+            0% { transform: translateY(0) translateX(0) scale(1); }
+            100% { transform: translateY(-80px) translateX(50px) scale(1.2); }
+        }
+
+        /* Twinkling Sparkles */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255,255,255,0.8);
+            animation: twinkle 3s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        /* -------------------------------- */
+
+        #container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 10; /* Card di atas background */
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(80px) scale(0.8) rotateX(-15deg);
+            transition: all 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: none;
+            perspective: 1000px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotateX(0);
+            pointer-events: auto;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 35px 25px;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(255, 105, 135, 0.2), inset 0 0 0 2px rgba(255,255,255,0.6);
+            width: 80%;
+            max-width: 380px;
+            text-align: center;
+            position: relative;
+        }
+
+        .content::before {
+            content: "✨";
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            font-size: 40px;
+            animation: pulse 2s infinite;
+        }
+        .content::after {
+            content: "💖";
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            font-size: 40px;
+            animation: pulse 2s infinite 1s;
+        }
+
+        img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        h1 { 
+            color: #d81b60; 
+            font-family: 'Caveat', cursive; 
+            font-size: 2.5rem; 
+            margin: 0 0 10px 0; 
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+        
+        p { 
+            color: #5d4037; 
+            font-size: 1.05rem; 
+            line-height: 1.6; 
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+            animation: pulseBtn 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        button:active {
+            transform: scale(0.9);
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 65, 108, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 65, 108, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 65, 108, 0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20; /* Hujan love paling depan */
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp 5s ease-in cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Estetik -->
+    <div class="bg-decor">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <!-- Beberapa bintang manual -->
+        <div class="sparkle" style="top: 15%; left: 10%; width: 5px; height: 5px; animation-delay: 0s;"></div>
+        <div class="sparkle" style="top: 25%; right: 20%; width: 7px; height: 7px; animation-delay: 1s;"></div>
+        <div class="sparkle" style="top: 60%; left: 15%; width: 4px; height: 4px; animation-delay: 2s;"></div>
+        <div class="sparkle" style="top: 80%; right: 10%; width: 6px; height: 6px; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="top: 40%; left: 80%; width: 5px; height: 5px; animation-delay: 1.5s;"></div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="lagu" loop>
+        <source src="musik.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="hearts-container"></div>
+
+    <div id="container">
+        <!-- Slide 1 -->
+        <section class="slide active" id="slide1">
+            <div class="content">
+                <img src="foto2.jpeg" alt="Foto 1">
+                <h1>Halaaaw Cewek Cantik...</h1>
+                <p>Coba deh kamu senyum dulu sedikit, terus pencet tombol di bawah ini ya! 😊</p>
+                <button onclick="mulai()">Buka Pelan-pelan</button>
+            </div>
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide" id="slide2">
+            <div class="content">
+                <img src="foto1.jpeg" alt="Foto 2">
+                <h1>Nggak Kerasa Ya hhe</h1>
+                <p>Waktu jalan cepet banget. Perasaan baru kemarin kita dag dig dug pas tanggal 3 April, eh sekarang kita udah sebulan aja.</p>
+                <button onclick="nextSlide(3)">Terus?</button>
+            </div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide" id="slide3">
+            <div class="content">
+                <img src="foto5.jpeg" alt="Foto 3">
+                <h1>Sayanggg... Makasih Ya.</h1>
+                <p>Makasih udah mau hadir di hidup aku, dengerin cerita aku, sabar ngadepin sifat aku, dan selalu dukungg akuuu.</p>
+                <button onclick="nextSlide(4)">Lanjut dong</button>
+            </div>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide" id="slide4">
+            <div class="content">
+                <img src="foto4.png" alt="Foto 4">
+                <h1>I'm Lucky to Have You</h1>
+                <p>Yaaa emang sih kita tuh baru sebentar, tapi aku bersyukur banget bisa bareng sama kamu. ga expect sumpill yang awalnya cuma iseng sekarang malah jadi bareng hehe.</p>
+                <button onclick="nextSlide(5)">Satu lagi...</button>
+            </div>
+        </section>
+
+        <!-- Slide 5 -->
+        <section class="slide" id="slide5">
+            <div class="content">
+                <img src="foto3.jpeg" alt="Foto 5">
+                <h1>Let's Grow Together yaa sayanggg.</h1>
+                <p>Maaf ya kalau aku masih banyak kurangnya. Tapi kamu harus percaya, aku bakal terus berusaha buat ngasih yang terbaik buat kita ke depannya. Support aku teruss yaaa sayanggg.</p>
+                <button onclick="nextSlide(6)">Buka yang Terakhir</button>
+            </div>
+        </section>
+
+        <!-- Slide 6 (Terakhir) -->
+        <section class="slide" id="slide6">
+            <div class="content">
+                <img src="foto6.png" alt="Foto 6">
+                <h1>Happy 1st Monthiversary Sayangggg!</h1>
+                <p>Selamat hari jadi yang pertama, Semoga kita makin awet, makin sayang, dan bahagia terus ya. I love you sayanggg! ❤️</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px'; 
+            
+            document.getElementById('hearts-container').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function mulai() {
+            var audio = document.getElementById("lagu");
+            audio.play();
+            nextSlide(2);
+        }
+
+        function nextSlide(n) {
+            var slides = document.querySelectorAll('.slide');
+            slides.forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + n).classList.add('active');
+        }
+    </script>
+</body>
+</html>
